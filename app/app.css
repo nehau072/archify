@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+
+
+
+
+@layer base {
+  :root {
+    --color-background: #fdfbf7;
+    --color-foreground: #1a1a1a;
+    --color-surface: #ffffff;
+    --color-primary: #f97316;
+    --color-secondary: #3b82f6;
+    --color-accent: #8b5cf6;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Instrument Serif", serif;
+  }
+
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+  }
+}
+
+
+@layer components {
+
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg font-medium
+    transition-all duration-200 focus:outline-none
+    focus:ring-2 focus:ring-offset-2
+    disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn--primary {
+    @apply bg-orange-500 text-white hover:bg-orange-600 shadow-sm;
+  }
+
+  .btn--secondary {
+    @apply bg-white text-black border border-zinc-200
+    hover:bg-zinc-50 shadow-sm;
+  }
+
+  .btn--ghost {
+    @apply text-zinc-600 hover:text-black hover:bg-black/5;
+  }
+
+  .btn--outline {
+    @apply bg-transparent border border-zinc-300
+    text-zinc-900 hover:bg-zinc-100;
+  }
+
+  .btn--sm {
+    @apply px-3 py-1.5 text-xs uppercase tracking-wide;
+  }
+
+  .btn--md {
+    @apply px-4 py-2 text-sm;
+  }
+
+  .btn--lg {
+    @apply px-6 py-3 text-base;
+  }
+
+
+  .card {
+    @apply bg-white rounded-xl border border-zinc-200
+    shadow-sm p-6 transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply hover:shadow-md hover:-translate-y-1;
+  }
+
+
+  .navbar {
+    @apply flex items-center justify-between
+    px-6 py-4 bg-white border-b border-zinc-200
+    sticky top-0 z-50;
+  }
+
+  .navbar-logo {
+    @apply text-xl font-bold text-black;
+  }
+
+  .navbar-links {
+    @apply flex items-center gap-6 text-sm font-medium;
+  }
+
+  .navbar-link {
+    @apply text-zinc-600 hover:text-black transition;
+  }
+
+
+  .auth-modal {
+    @apply fixed inset-0 flex items-center justify-center
+    bg-black/40 backdrop-blur-sm z-50;
+  }
+
+  .auth-modal-content {
+    @apply bg-white rounded-xl shadow-lg w-full max-w-md
+    p-6 space-y-4;
+  }
+
+  .auth-modal-title {
+    @apply text-xl font-semibold text-center;
+  }
+
+
+  .upload {
+    @apply flex flex-col items-center justify-center
+    gap-4 p-6 border border-dashed border-zinc-300
+    rounded-xl bg-zinc-50 text-center;
+  }
+
+  .upload-icon {
+    @apply text-3xl text-zinc-400;
+  }
+
+  .upload-text {
+    @apply text-sm text-zinc-600;
+  }
+
+
+  .dropzone {
+    @apply border-2 border-dashed border-zinc-300
+    rounded-xl p-8 flex flex-col items-center justify-center
+    text-center transition-all duration-200 cursor-pointer;
+  }
+
+  .dropzone-active {
+    @apply border-orange-500 bg-orange-50;
+  }
+
+  .dropzone-reject {
+    @apply border-red-500 bg-red-50;
+  }
+}
