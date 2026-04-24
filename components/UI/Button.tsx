@@ -29,7 +29,10 @@ const Button =({
     ].filter(Boolean).join(' ');
 
     return (
-        <button className={combinedClasses} {...props}>
+        <button className={`inline-flex items-center justify-center gap-2 bg-orange-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-600 transition
+                ${fullWidth? "w-full" : ""}
+        ${className}`}
+                {...props}>
             {children}
         </button>
     );
